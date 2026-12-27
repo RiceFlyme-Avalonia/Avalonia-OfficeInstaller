@@ -1,0 +1,9 @@
+{
+  "OfficeVersion": "2024专业增强版",
+  "VisioVersion": "不安装",
+  "Arch": "64",
+  "Language": "中文简体",
+  "CreateShortcut": false,
+  "ActivateMode": 0,
+  "SelectedApps": [ "Word", "Excel", "PowerPoint" ]
+}

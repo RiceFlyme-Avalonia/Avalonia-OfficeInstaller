@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OfficeInstaller.Views.ConfirmDialog"
+        Title="确认"
+        Width="420" MinHeight="170" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#EEF1F5"
+        FontFamily="微软雅黑" FontSize="13">
+  <StackPanel Margin="18" Spacing="14">
+    <!-- 顶部问句：加粗、略大 -->
+    <TextBlock x:Name="lblHeading" TextWrapping="Wrap" LineHeight="22"
+               FontWeight="SemiBold" FontSize="14" Foreground="#1B2430"
+               VerticalAlignment="Top" IsVisible="False"/>
+    <!-- 配置摘要：普通字重、多行换行 -->
+    <TextBlock x:Name="lblMessage" TextWrapping="Wrap" LineHeight="22"
+               Foreground="#28303C" VerticalAlignment="Top"/>
+    <!-- 行动提示：加粗、主题蓝，一眼看出接下来要做的事 -->
+    <TextBlock x:Name="lblAction" TextWrapping="Wrap" LineHeight="22"
+               FontWeight="SemiBold" Foreground="#005A9E"
+               VerticalAlignment="Top" IsVisible="False"/>
+    <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8" Margin="0,4,0,0" HorizontalAlignment="Right">
+      <Button Grid.Column="0" x:Name="btnYes" Classes="AccentButton" Content="是" Padding="18,6" MinWidth="80"/>
+      <Button Grid.Column="1" x:Name="btnNo" Classes="FlatButton" Content="否" Padding="18,6" MinWidth="80"/>
+    </Grid>
+  </StackPanel>
+</Window>
