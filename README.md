@@ -67,6 +67,15 @@ Avalonia-OfficeInstaller/
 - Microsoft Office / Visio 为微软公司产品，版权与许可归微软所有；请使用你合法拥有的许可证进行部署与激活，严禁用于盗版、破解或侵权用途。
 - 在线安装与激活会修改系统，操作前请保存工作并确认配置；因网络、授权或误操作造成的问题由使用者承担。
 
-## 许可
 
-本仓库源码默认保留所有权利（All Rights Reserved）。欢迎学习、参考与交流；未经作者书面许可，请勿整体转载、二次发布或用于商业用途。
+<!-- SCREENSHOTS:START -->
+## 界面预览
+
+![Office 组件与安装选项](docs/screenshots/01-main.png)
+
+<!-- SCREENSHOTS:END -->
+
+## 许可
+本项目基于 [MIT License](LICENSE) 开源，版权所有 © 2026 RiceFlyme。
+
+> 第三方组件（如 Avalonia 等 NuGet 依赖）遵循其各自许可证，具体以各依赖包内的 LICENSE 为准。
