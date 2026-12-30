@@ -113,4 +113,59 @@ public static class OfficeCatalog
     /// <summary>是否属于 365 / 计划2（激活走 Ohook 而非 KMS）。</summary>
     public static bool IsRetail365(string officeVersion, string visioVersion) =>
         officeVersion == "365企业应用版" || visioVersion == "计划2";
+
+    /// <summary>
+    /// 仅提供 64 位的 Product ID 集合。
+    /// 经微软官方核实：Office LTSC 2024 / Visio LTSC 2024 仍同时提供 32/64 位，
+    /// 因此当前工程支持的版本均不在此集合；若将来某年度版/独立产品取消 32 位，把其 PID 加入即可自动联动禁用 32 位。
+    /// </summary>
+    private static readonly HashSet<string> X64OnlyPids = new(StringComparer.OrdinalIgnoreCase)
+    {
+        // 预留：例如未来仅 64 位的新版本 PID。
+    };
+
+    /// <summary>所选 Office/Visio 中是否存在“仅 64 位”产品；Visio 选“不安装”视为存在 32 位（不限制）。</summary>
+    public static bool IsX64OnlyVersion(string officeVersion, string visioVersion)
+    {
+        string officePid = OfficePid(officeVersion);
+        string visioPid = VisioPid(visioVersion);
+        return (!string.IsNullOrEmpty(officePid) && X64OnlyPids.Contains(officePid))
+            || (!string.IsNullOrEmpty(visioPid) && X64OnlyPids.Contains(visioPid));
+    }
+
+    /// <summary>
+    /// 组件 ID → 实际可执行文件名（不含 .exe，大写比较）。
+    /// 注意 Word/PowerPoint/Access/Publisher 的 exe 名与组件 ID 不同，直接用 ID 会匹配不到开始菜单快捷方式。
+    /// </summary>
+    public static string ExeBaseName(string appId) => appId switch
+    {
+        "Word" => "WINWORD",
+        "Excel" => "EXCEL",
+        "PowerPoint" => "POWERPNT",
+        "Outlook" => "OUTLOOK",
+        "Access" => "MSACCESS",
+        "Publisher" => "MSPUB",
+        "OneNote" => "ONENOTE",
+        "Visio" => "VISIO",
+        _ => appId.ToUpperInvariant()
+    };
+
+    /// <summary>按系统区域（对齐 PowerShell Get-WinSystemLocale 口径）推测默认语言显示名；无法判断时回退简体中文。</summary>
+    public static string DetectSystemLanguage()
+    {
+        string? sys = null, ui = null;
+        try { sys = System.Globalization.CultureInfo.CurrentCulture.Name; } catch { /* 忽略 */ }
+        try { ui = System.Globalization.CultureInfo.InstalledUICulture.Name; } catch { /* 忽略 */ }
+
+        foreach (var name in new[] { sys, ui })
+        {
+            if (string.IsNullOrWhiteSpace(name)) continue;
+            if (name.StartsWith("zh-TW", StringComparison.OrdinalIgnoreCase) ||
+                name.Contains("Hant", StringComparison.OrdinalIgnoreCase))
+                return "中文繁体";
+            if (name.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+                return "英文";
+        }
+        return "中文简体";
+    }
 }

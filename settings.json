@@ -4,6 +4,7 @@
   "Arch": "64",
   "Language": "中文简体",
   "CreateShortcut": false,
+  "UninstallFirst": false,
   "ActivateMode": 0,
   "SelectedApps": [ "Word", "Excel", "PowerPoint" ]
 }

@@ -93,6 +93,9 @@ public class OfficeConfig
     /// <summary>安装完成后是否创建桌面快捷方式。</summary>
     public bool CreateShortcut { get; set; }
 
+    /// <summary>安装前是否先卸载本机所有旧版 Office。默认 false：直接 /configure 加装/升级，仅靠 RemoveMSI 清理旧 MSI 版。</summary>
+    public bool UninstallFirst { get; set; }
+
     /// <summary>激活方式：0 不激活 / 1 仅 Office / 2 Office + Windows。</summary>
     public int ActivateMode { get; set; }
 
